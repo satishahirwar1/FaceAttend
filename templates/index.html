@@ -2,24 +2,74 @@
 {% block title %}Dashboard | FaceAttend{% endblock %}
 {% block heading %}Dashboard{% endblock %}
 {% block content %}
-<section class="welcome">
-  <div><span class="eyebrow light">WELCOME</span><h2>Attendance overview</h2><p>Manage attendance records captured by your face-recognition program.</p></div>
-  <form action="{{ url_for('start_recognition') }}" method="post">
-    <button class="button primary" type="submit">▶ &nbsp; Start Face Recognition</button>
-  </form>
+<section class="hero">
+  <div class="hero-copy"><div class="eyebrow hero-eyebrow">WELCOME TO FACEATTEND</div><h2>Attendance, made<br><em>effortless.</em></h2><p>Track student attendance with your face-recognition application.</p>
+    <form action="{{ url_for('start_recognition') }}" method="post"><button class="button button-light" type="submit">{% if recognition_running %}● Recognition is running{% else %}▶ &nbsp; Start face recognition{% endif %}</button></form>
+  </div>
+  <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="scan-card"><div class="scan-face">◉</div><div class="scan-line"></div><span>FACE SCAN</span><small>IDENTITY CHECK</small></div><div class="spark spark-a">✦</div><div class="spark spark-b">✧</div></div>
 </section>
+<section class="panel mobile-camera-panel">
+  <div class="panel-heading"><div><div class="eyebrow">MOBILE CAMERA TEST</div><h3>Open your phone camera</h3><p>This checks browser camera permission only. It does not identify students or save images.</p></div></div>
+  <video id="cameraPreview" autoplay playsinline muted aria-label="Live camera preview"></video>
+  <div class="camera-actions">
+    <button class="button button-soft" id="startCamera" type="button">Start camera</button>
+    <button class="button button-soft" id="switchCamera" type="button" disabled>Switch front/back</button>
+    <button class="button button-soft" id="stopCamera" type="button" disabled>Stop camera</button>
+  </div>
+  <p id="cameraStatus" class="camera-status" role="status">Camera is off.</p>
+</section>
+<script>
+(() => {
+  const video = document.getElementById('cameraPreview');
+  const startBtn = document.getElementById('startCamera');
+  const switchBtn = document.getElementById('switchCamera');
+  const stopBtn = document.getElementById('stopCamera');
+  const status = document.getElementById('cameraStatus');
+  let stream = null;
+  let facingMode = 'user';
+  async function startCamera() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      status.textContent = 'Camera access is unavailable. Open this site using its HTTPS Render address in an updated browser.';
+      return;
+    }
+    stopCamera();
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({video: {facingMode: {ideal: facingMode}}, audio: false});
+      video.srcObject = stream;
+      await video.play();
+      status.textContent = 'Camera is on (' + (facingMode === 'user' ? 'front' : 'back') + '). Preview only; no image is uploaded.';
+      switchBtn.disabled = false;
+      stopBtn.disabled = false;
+    } catch (err) {
+      status.textContent = err.name === 'NotAllowedError' ? 'Camera permission was denied. Allow camera access in your browser site settings, then try again.' : 'Could not open camera: ' + err.message;
+    }
+  }
+  function stopCamera() {
+    if (stream) stream.getTracks().forEach(track => track.stop());
+    stream = null;
+    video.srcObject = null;
+    switchBtn.disabled = true;
+    stopBtn.disabled = true;
+  }
+  startBtn.addEventListener('click', startCamera);
+  switchBtn.addEventListener('click', async () => { facingMode = facingMode === 'user' ? 'environment' : 'user'; await startCamera(); });
+  stopBtn.addEventListener('click', () => { stopCamera(); status.textContent = 'Camera is off.'; });
+  window.addEventListener('pagehide', stopCamera);
+})();
+</script>
+<section class="section-head"><div><div class="eyebrow">AT A GLANCE</div><h3>Attendance overview</h3></div><span class="date-chip">{{ today_count }} marked today</span></section>
 <section class="stats">
-  <article class="stat-card"><div class="stat-icon purple">▤</div><span>Total attendance records</span><strong>{{ total_records }}</strong><small>All saved entries</small></article>
-  <article class="stat-card"><div class="stat-icon blue">♙</div><span>Students marked</span><strong>{{ total_students }}</strong><small>Unique student names</small></article>
-  <article class="stat-card"><div class="stat-icon green">✓</div><span>Today's attendance</span><strong>{{ today_count }}</strong><small>Records for today</small></article>
+  <article class="stat-card"><div class="stat-top"><span>Total records</span><span class="stat-symbol violet">▤</span></div><strong>{{ total_records }}</strong><small>All saved attendance entries</small></article>
+  <article class="stat-card"><div class="stat-top"><span>Students recorded</span><span class="stat-symbol blue">♙</span></div><strong>{{ total_students }}</strong><small>Unique student names</small></article>
+  <article class="stat-card"><div class="stat-top"><span>Today's attendance</span><span class="stat-symbol green">✓</span></div><strong>{{ today_count }}</strong><small>Entries recorded today</small></article>
 </section>
 <section class="panel">
-  <div class="panel-heading"><div><h3>Recent attendance</h3><p>Latest records from your SQLite database</p></div><a class="text-link" href="{{ url_for('attendance') }}">View all →</a></div>
+  <div class="panel-heading"><div><div class="eyebrow">LATEST ACTIVITY</div><h3>Recent attendance</h3></div><a class="text-link" href="{{ url_for('attendance') }}">View all records <span>→</span></a></div>
   {% if recent_records %}
   <div class="table-wrap"><table><thead><tr><th>STUDENT</th><th>DATE</th><th>TIME</th><th>STATUS</th></tr></thead><tbody>
-  {% for row in recent_records %}<tr><td><strong>{{ row.name }}</strong></td><td>{{ row.date }}</td><td>{{ row.time }}</td><td><span class="badge">Recorded</span></td></tr>{% endfor %}
+  {% for row in recent_records %}<tr><td><span class="avatar">{{ row.name[:1]|upper }}</span><strong>{{ row.name }}</strong></td><td>{{ row.date }}</td><td>{{ row.time }}</td><td><span class="badge"><i></i> Recorded</span></td></tr>{% endfor %}
   </tbody></table></div>
-  {% else %}<div class="empty"><div>▤</div><strong>No attendance records yet</strong><p>Run face recognition to add the first record.</p></div>{% endif %}
+  {% else %}<div class="empty"><div class="empty-icon">▤</div><strong>No attendance records yet</strong><p>Start face recognition to add your first attendance entry.</p></div>{% endif %}
 </section>
-<div class="bottom-actions"><div><strong>Need a report?</strong><span>Download the attendance data as a CSV file.</span></div><a class="button secondary" href="{{ url_for('export_csv') }}">↓ &nbsp; Export CSV</a></div>
+<div class="export-strip"><div class="export-icon">⇩</div><div><strong>Ready to prepare a report?</strong><span>Export all saved attendance records to a spreadsheet-friendly CSV file.</span></div><a class="button button-soft" href="{{ url_for('export_csv') }}">Export CSV &nbsp; ↗</a></div>
 {% endblock %}
