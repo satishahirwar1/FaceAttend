@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | FaceAttend{% endblock %}
+{% block heading %}Dashboard{% endblock %}
+{% block content %}
+<section class="welcome">
+  <div><span class="eyebrow light">WELCOME</span><h2>Attendance overview</h2><p>Manage attendance records captured by your face-recognition program.</p></div>
+  <form action="{{ url_for('start_recognition') }}" method="post">
+    <button class="button primary" type="submit">▶ &nbsp; Start Face Recognition</button>
+  </form>
+</section>
+<section class="stats">
+  <article class="stat-card"><div class="stat-icon purple">▤</div><span>Total attendance records</span><strong>{{ total_records }}</strong><small>All saved entries</small></article>
+  <article class="stat-card"><div class="stat-icon blue">♙</div><span>Students marked</span><strong>{{ total_students }}</strong><small>Unique student names</small></article>
+  <article class="stat-card"><div class="stat-icon green">✓</div><span>Today's attendance</span><strong>{{ today_count }}</strong><small>Records for today</small></article>
+</section>
+<section class="panel">
+  <div class="panel-heading"><div><h3>Recent attendance</h3><p>Latest records from your SQLite database</p></div><a class="text-link" href="{{ url_for('attendance') }}">View all →</a></div>
+  {% if recent_records %}
+  <div class="table-wrap"><table><thead><tr><th>STUDENT</th><th>DATE</th><th>TIME</th><th>STATUS</th></tr></thead><tbody>
+  {% for row in recent_records %}<tr><td><strong>{{ row.name }}</strong></td><td>{{ row.date }}</td><td>{{ row.time }}</td><td><span class="badge">Recorded</span></td></tr>{% endfor %}
+  </tbody></table></div>
+  {% else %}<div class="empty"><div>▤</div><strong>No attendance records yet</strong><p>Run face recognition to add the first record.</p></div>{% endif %}
+</section>
+<div class="bottom-actions"><div><strong>Need a report?</strong><span>Download the attendance data as a CSV file.</span></div><a class="button secondary" href="{{ url_for('export_csv') }}">↓ &nbsp; Export CSV</a></div>
+{% endblock %}

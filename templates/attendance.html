@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Attendance Records | FaceAttend{% endblock %}
+{% block heading %}Attendance Records{% endblock %}
+{% block content %}
+<section class="panel">
+  <div class="panel-heading"><div><h3>All attendance</h3><p>Records stored in attendance.db</p></div><a class="button secondary" href="{{ url_for('export_csv') }}">↓ &nbsp; Export CSV</a></div>
+  {% if records %}
+  <div class="table-wrap"><table><thead><tr><th>ID</th><th>STUDENT</th><th>DATE</th><th>TIME</th><th>STATUS</th></tr></thead><tbody>
+  {% for row in records %}<tr><td>{{ row.id }}</td><td><strong>{{ row.name }}</strong></td><td>{{ row.date }}</td><td>{{ row.time }}</td><td><span class="badge">Recorded</span></td></tr>{% endfor %}
+  </tbody></table></div>
+  {% else %}<div class="empty"><div>▤</div><strong>No records found</strong><p>Make sure attendance.db is in the same folder as app.py.</p></div>{% endif %}
+</section>
+{% endblock %}

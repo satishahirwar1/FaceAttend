@@ -1,0 +1,118 @@
+ABSTRACT
+
+The Face Recognition Based Attendance Management System is a Python-based application designed to automate the traditional attendance process using Artificial Intelligence and Computer Vision.
+
+The system uses a webcam to capture students' faces and identify registered students through face recognition technology. Once a student is recognized, their attendance is automatically recorded in an SQLite database along with the date and time.
+
+The application uses OpenCV for face detection, LBPH for face recognition, Python for application development, and SQLite for database management.
+
+The system also provides attendance reports, student records and a graphical user interface.
+
+The main purpose of this project is to reduce manual work, save time and improve attendance management.
+
+obkective
+1. To automate student attendance.
+2. To identify students using facial recognition.
+3. To reduce manual attendance errors.
+4. To maintain attendance records digitally.
+5. To prevent duplicate attendance.
+6. To generate attendance reports.
+7. To provide a user-friendly interface.
+
+INTRODUCTION
+
+The traditional method of taking attendance manually is time-consuming and may lead to errors. Teachers usually call out student names or use paper registers to record attendance.
+
+The Face Recognition Attendance Management System provides an automated solution. It uses a webcam to capture a student's face and compares it with previously registered face data. If the student is recognized, the system records their attendance with the current date and time.
+
+This project is developed using Python and OpenCV. It uses the LBPH face recognition algorithm and an SQLite database to store attendance records. A graphical user interface makes the system easier to operate.
+
+EXISTING SYSTEM
+In the traditional attendance management system, teachers record student attendance manually using paper registers or spreadsheets.
+Disadvantages of the Existing System:
+Manual attendance takes more time.
+Human errors may occur.
+Maintaining paper records is difficult.
+Proxy attendance is possible.
+Searching old attendance records is time-consuming.
+Report generation requires manual work.
+
+PROPOSED SYSTEM
+The proposed Face Recognition Attendance Management System automates attendance using Python and computer vision.
+The system captures student faces through a webcam and compares them with registered face images. When a registered student is recognized, attendance is stored automatically in an SQLite database.
+Advantages:
+Automatic attendance recording.
+Saves time and effort.
+Digital attendance records.
+Prevents duplicate daily entries.
+Generates attendance reports.
+Easy-to-use graphical interface.
+
+HARDWARE REQUIREMENTS
+Computer or laptop.
+Webcam (built-in or external).
+Minimum 4 GB RAM.
+Dual-core processor or better.
+Sufficient storage space for the project files and face images.
+SOFTWARE REQUIREMENTS
+Operating System: Windows 10/11.
+Programming Language: Python 3.11.
+Code Editor: Visual Studio Code.
+OpenCV: For face detection and recognition.
+NumPy: For numerical operations.
+Pandas: For attendance report handling.
+SQLite: For storing attendance records.
+Tkinter: For the graphical user interface.
+
+HARDWARE REQUIREMENTS
+Computer or laptop.
+Webcam (built-in or external).
+Minimum 4 GB RAM.
+Dual-core processor or better.
+Sufficient storage space for the project files and face images.
+SOFTWARE REQUIREMENTS
+Operating System: Windows 10/11.
+Programming Language: Python 3.11.
+Code Editor: Visual Studio Code.
+OpenCV: For face detection and recognition.
+NumPy: For numerical operations.
+Pandas: For attendance report handling.
+SQLite: For storing attendance records.
+Tkinter: For the graphical user interface.
+
+SYSTEM ARCHITECTURE
+The Face Recognition Attendance Management System consists of the following major components:
+Student Registration: Registers students and captures their face images.
+Face Detection: Detects faces using OpenCV.
+Face Training: Trains the LBPH face recognition model.
+Face Recognition: Identifies registered students using the webcam.
+Attendance Management: Records student attendance automatically.
+Database Management: Stores student attendance details using SQLite.
+Report Generation: Exports attendance records into CSV format.
+Graphical User Interface: Provides buttons to operate the system.
+
+DATABASE DESIGN
+The project uses an SQLite database named attendance.db to store student attendance information.
+The database contains an attendance table with the following fields:
+Attendance Table
+Field Name
+Data Type
+Description
+id
+INTEGER
+Unique attendance ID
+name
+TEXT
+Student name
+date
+TEXT
+Attendance date
+time
+TEXT
+Attendance time
+Database Features
+Stores student attendance records.
+Maintains date and time information.
+Prevents duplicate attendance entries.
+Allows attendance records to be retrieved.
+Supports attendance report generation
